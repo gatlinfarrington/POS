@@ -13,7 +13,13 @@
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"start": "node build",
+		"db:generate": "drizzle-kit generate",
+		"db:seed": "tsx scripts/seed.ts",
+		"db:reset": "tsx scripts/seed.ts --fresh"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-node": "^6.0.8",
