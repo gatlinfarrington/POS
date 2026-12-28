@@ -46,7 +46,12 @@ async function describeScenarios(db: Db, classroomId: string): Promise<Scenario[
 	);
 	return (await scenarioRepo.list(db)).map((scenario) => {
 		const menuName = names.get(scenario.templateKey) ?? scenario.templateKey;
-		return { ...scenario, menuName, unavailableReason: unavailableReason(scenario, menu, menuName) };
+		return {
+			...scenario,
+			menuName,
+			serviceType: scenario.spec.serviceType,
+			unavailableReason: unavailableReason(scenario, menu, menuName)
+		};
 	});
 }
 

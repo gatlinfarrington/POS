@@ -424,6 +424,7 @@ export const scenarioDto = z.object({
 	level: z.enum(['Foundation', 'Proficient', 'Advanced']),
 	standards: z.array(z.string()),
 	menuName: z.string(),
+	serviceType: orderTypeSchema,
 	/** Null when it can be run on the active menu, otherwise the reason it cannot. */
 	unavailableReason: z.string().nullable()
 });

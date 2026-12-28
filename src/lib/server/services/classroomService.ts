@@ -52,6 +52,15 @@ async function assertPinIsFree(db: Db, classroom: ClassroomRow, pin: string, exc
 	}
 }
 
+/** The gradebook lists students by name, so two people cannot share one. */
+async function assertNameIsFree(db: Db, classroomId: string, name: string, exceptId?: string) {
+	const roster = await classroomRepo.listStudents(db, classroomId);
+	const same = (s: { displayName: string }) => s.displayName.toLowerCase() === name.toLowerCase();
+	if (roster.some((student) => student.id !== exceptId && same(student))) {
+		throw conflict('name_taken', `${name} is already on the roster. Add an initial.`);
+	}
+}
+
 async function pickFreePin(db: Db, classroom: ClassroomRow): Promise<string> {
 	const taken = new Set((await classroomRepo.listStudents(db, classroom.id)).map((s) => s.pin));
 	taken.add(classroom.managerPin);
@@ -111,6 +120,18 @@ export const classroomService = {
 		return classroomRepo.listStudents(getDb(), classroomId);
 	},
 
+	/** Sign-ins to print on the demo's PIN screen. Always empty for a real classroom. */
+	async demoPins(classroomId: string): Promise<{ displayName: string; pin: string }[]> {
+		const db = getDb();
+		const classroom = await classroomRepo.findById(db, classroomId);
+		if (!classroom?.isDemo) return [];
+		const students = await classroomRepo.listStudents(db, classroomId);
+		return [
+			...students.slice(0, 6).map(({ displayName, pin }) => ({ displayName, pin })),
+			{ displayName: 'Teacher (manager)', pin: classroom.managerPin }
+		];
+	},
+
 	async addStudent(
 		classroomId: string,
 		input: { displayName: string; pin?: string | undefined }
@@ -119,6 +140,7 @@ export const classroomService = {
 			const classroom = (await classroomRepo.findById(tx, classroomId))!;
 			const pin = input.pin ?? (await pickFreePin(tx, classroom));
 			await assertPinIsFree(tx, classroom, pin);
+			await assertNameIsFree(tx, classroomId, input.displayName);
 			return classroomRepo.insertStudent(tx, { classroomId, displayName: input.displayName, pin });
 		});
 	},
@@ -133,6 +155,9 @@ export const classroomService = {
 			const student = await classroomRepo.findStudent(tx, classroomId, studentId);
 			if (!student) throw notFound('Student');
 			if (changes.pin) await assertPinIsFree(tx, classroom, changes.pin, studentId);
+			if (changes.displayName) {
+				await assertNameIsFree(tx, classroomId, changes.displayName, studentId);
+			}
 			if (changes.pin && changes.pin !== student.pin) {
 				await classroomRepo.deleteStudentSessions(tx, studentId);
 			}
