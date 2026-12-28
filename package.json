@@ -47,5 +47,8 @@
 		"drizzle-orm": "^0.45.4",
 		"tailwind-merge": "^3.7.3",
 		"zod": "^4.6.7"
+	},
+	"overrides": {
+		"@sveltejs/kit": "$@sveltejs/kit"
 	}
 }
