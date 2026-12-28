@@ -5,6 +5,7 @@ import {
 	calculateTotals,
 	effectiveCashMode,
 	formatElapsed,
+	seatShares,
 	ticketUrgency,
 	type PricedLine
 } from './order.js';
@@ -62,6 +63,15 @@ describe('buildChecks', () => {
 		const checks = buildChecks(lines, totals, split, []);
 		expect(sumCents(checks.map((c) => c.totalCents))).toBe(totals.totalCents);
 		expect(sumCents(checks.map((c) => c.netCents))).toBe(totals.netCents);
+	});
+
+	it('itemizes each seat, including its part of shared items', () => {
+		const [first, second] = seatShares(lines, totals);
+		expect(first).toMatchObject({ seat: 1, shared: 350, subtotal: 1683 });
+		expect(second).toMatchObject({ seat: 2, shared: 350, subtotal: 2139 });
+		for (const share of [first!, second!]) {
+			expect(share.subtotal - share.discount + share.tax).toBe(share.total);
+		}
 	});
 
 	it('tracks payments against their own check', () => {

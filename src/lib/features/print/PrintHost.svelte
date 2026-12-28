@@ -54,6 +54,12 @@
 		font-size: 12px;
 		line-height: 1.45;
 	}
+	.letter :global(p) {
+		margin: 4px 0;
+	}
+	.letter :global(table) {
+		margin: 16px 0 28px;
+	}
 	.sheet :global(.rule) {
 		border: 0;
 		border-top: 1px dashed black;

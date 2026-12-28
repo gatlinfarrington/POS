@@ -107,7 +107,7 @@ describe('check splitting', () => {
 
 	it('puts everything on seat 1 when only shared items exist', () => {
 		expect(splitBySeat([{ seat: 0, cents: 700 }], 0, 60)).toEqual([
-			{ seat: 1, subtotal: 700, discount: 0, tax: 60, total: 760 }
+			{ seat: 1, shared: 700, subtotal: 700, discount: 0, tax: 60, total: 760 }
 		]);
 	});
 });

@@ -103,6 +103,8 @@ export interface SeatCharge {
 
 export interface SeatShare {
 	seat: number;
+	/** This seat's part of the shared items. Included in the subtotal. */
+	shared: Cents;
 	subtotal: Cents;
 	discount: Cents;
 	tax: Cents;
@@ -136,6 +138,7 @@ export function splitBySeat(
 
 	return seats.map((seat, index) => ({
 		seat,
+		shared: sharedParts[index]!,
 		subtotal: subtotals[index]!,
 		discount: discounts[index]!,
 		tax: taxes[index]!,

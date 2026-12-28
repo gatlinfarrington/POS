@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Classroom, Shift } from '#lib/contracts/index.js';
 	import { varianceLabel } from '#lib/domain/reconciliation.js';
-	import { dateTime, money } from '../shared/format.js';
+	import { dateTime, deduction, money } from '../shared/format.js';
 
 	let { shift, classroom }: { shift: Shift; classroom: Classroom } = $props();
 	const report = $derived(shift.report!);
@@ -22,8 +22,8 @@
 <div class="strong">SALES</div>
 {@render row('Orders', String(report.orderCount))}
 {@render row('Gross sales', money(report.grossSalesCents))}
-{@render row(`Comps (${report.compCount})`, `-${money(report.compCents)}`)}
-{@render row('Discounts', `-${money(report.discountCents)}`)}
+{@render row(`Comps (${report.compCount})`, deduction(report.compCents))}
+{@render row('Discounts', deduction(report.discountCents))}
 {@render row('Net sales', money(report.netSalesCents), true)}
 {@render row('Tax', money(report.taxCents))}
 {@render row('Total collected', money(report.totalCollectedCents), true)}

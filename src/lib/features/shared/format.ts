@@ -6,6 +6,8 @@ import type { Allergen, TableStatus } from '#lib/domain/order.js';
 import * as time from '#lib/domain/time.js';
 
 export const money = formatCents;
+/** An amount taken off a total. Zero has no minus sign. */
+export const deduction = (cents: number) => (cents > 0 ? `-${money(cents)}` : money(0));
 export const dateTime = (iso: string) => time.formatDateTime(iso, brand.timeZone);
 export const clock = (iso: string) => time.formatTime(iso, brand.timeZone);
 

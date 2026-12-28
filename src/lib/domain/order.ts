@@ -6,7 +6,8 @@ import {
 	sumCents,
 	type BasisPoints,
 	type Cents,
-	type Discount
+	type Discount,
+	type SeatShare
 } from './money.js';
 
 export const ALLERGENS = ['gluten', 'nuts', 'dairy', 'shellfish'] as const;
@@ -82,6 +83,16 @@ export interface GuestCheck {
 	dueCents: Cents;
 }
 
+export function seatShares(
+	lines: readonly PricedLine[],
+	totals: Pick<OrderTotals, 'discountCents' | 'taxCents'>
+): SeatShare[] {
+	const charges = lines
+		.filter((line) => line.status !== 'voided')
+		.map((line) => ({ seat: line.seat, cents: line.comped ? 0 : lineTotal(line) }));
+	return splitBySeat(charges, totals.discountCents, totals.taxCents);
+}
+
 /** Divides an order into the guest checks that have to be paid. The checks always sum to the order. */
 export function buildChecks(
 	lines: readonly PricedLine[],
@@ -102,10 +113,7 @@ export function buildChecks(
 			})
 		);
 	} else if (split.mode === 'seat') {
-		const charges = lines
-			.filter((line) => line.status !== 'voided')
-			.map((line) => ({ seat: line.seat, cents: line.comped ? 0 : lineTotal(line) }));
-		for (const share of splitBySeat(charges, totals.discountCents, totals.taxCents)) {
+		for (const share of seatShares(lines, totals)) {
 			parts.push({
 				key: `seat-${share.seat}`,
 				label: `Seat ${share.seat}`,
