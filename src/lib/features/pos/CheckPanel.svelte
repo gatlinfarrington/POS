@@ -211,6 +211,7 @@
 				{:else if isDineIn && order.lines.length && !nothingDue}
 					<Button
 						size="lg"
+						class="px-3 whitespace-nowrap"
 						disabled={pos.busy || pos.table?.status === 'check_dropped'}
 						onclick={ondropcheck}
 					>

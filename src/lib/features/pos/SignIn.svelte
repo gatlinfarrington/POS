@@ -75,7 +75,7 @@
 						<Button type="submit" variant="ink" disabled={!code.trim()}>Join</Button>
 					</form>
 				{:else}
-					<Button variant="ghost" size="sm" onclick={() => (joining = true)}>
+					<Button variant="ghost" size="sm" class="-ml-3.5 min-h-12" onclick={() => (joining = true)}>
 						Join a different class
 					</Button>
 				{/if}

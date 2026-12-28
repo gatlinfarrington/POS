@@ -105,7 +105,7 @@
 <main>
 	<section class="mx-auto grid max-w-7xl items-center gap-12 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:pt-20 lg:pb-28">
 		<div>
-			<h1 class="editorial text-5xl sm:text-6xl xl:text-7xl">Run the dinner rush before it's real.</h1>
+			<h1 class="editorial text-5xl sm:text-6xl xl:text-7xl">Run the dinner rush before it’s real.</h1>
 			<p class="mt-6 max-w-lg text-lg leading-relaxed text-muted">
 				{product.name} is a practice point of sale for high school culinary programs. Students take orders,
 				fire tickets and count back change. No money moves, and no student accounts are needed.
@@ -123,8 +123,8 @@
 		<div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
 			<h2 class="editorial max-w-3xl text-4xl sm:text-5xl">Built around Arizona Culinary Arts Standard 11.6</h2>
 			<p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-				The standard asks students to handle guest checks on a POS. Commercial systems need a merchant
-				account to do that. Here the whole check is practice, from first order to drawer count.
+				The standard asks students to handle guest checks on a POS. Commercial systems are built to move
+				real money. Here the whole check is practice, from first order to drawer count.
 			</p>
 			<dl class="mt-12 divide-y divide-border border-y border-border">
 				{#each standards as standard (standard.code)}

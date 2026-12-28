@@ -24,7 +24,7 @@
 <section class={['rounded-2xl border border-border bg-surface', className]} {...rest}>
 	{#if title}
 		<header
-			class="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 border-b border-border-subtle px-5 py-4"
+			class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-border-subtle px-5 py-4"
 		>
 			<div class="min-w-0 max-w-prose">
 				<h2 class="text-base font-semibold">{title}</h2>

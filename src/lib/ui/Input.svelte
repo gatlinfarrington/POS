@@ -42,7 +42,7 @@
 			bind:value
 			aria-invalid={error ? true : undefined}
 			aria-describedby={error || hint ? `${id}-help` : undefined}
-			class="min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:text-muted"
+			class="min-w-0 flex-1 self-stretch bg-transparent text-base outline-none placeholder:text-muted"
 			{...rest}
 		/>
 		{#if suffix}<span class="pl-1 text-muted">{suffix}</span>{/if}

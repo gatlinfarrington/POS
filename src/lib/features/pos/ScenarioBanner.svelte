@@ -24,8 +24,8 @@
 			<ChevronDown class={['size-5 shrink-0 transition duration-200 ease-glide', !open && '-rotate-90']} aria-hidden="true" />
 			<span class="truncate">{scenario.title}</span>
 		</button>
-		<Button variant="ghost" size="sm" disabled={busy} onclick={onquit}>Quit</Button>
-		<Button variant="primary" size="sm" disabled={busy} onclick={onsubmit}>Submit for grading</Button>
+		<Button variant="ghost" size="sm" class="min-h-12" disabled={busy} onclick={onquit}>Quit</Button>
+		<Button variant="primary" size="sm" class="min-h-12" disabled={busy} onclick={onsubmit}>Submit for grading</Button>
 	</div>
 	{#if open}
 		<ol class="grid list-inside list-decimal gap-x-8 pt-0.5 pb-2 pl-7 text-sm leading-relaxed md:grid-cols-2">

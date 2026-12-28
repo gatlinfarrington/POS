@@ -13,7 +13,7 @@
 	const category = $derived(menu.categories.find((c) => c.id === selected) ?? menu.categories[0]);
 </script>
 
-<div class="flex min-h-0 flex-1 flex-col">
+<div class="flex min-h-0 min-w-0 flex-1 flex-col">
 	<div
 		role="group"
 		aria-label="Menu categories"

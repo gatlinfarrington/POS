@@ -7,7 +7,7 @@
 <!-- Render once, near the root of the app. Call toast() from anywhere. -->
 <div
 	aria-live="polite"
-	class="pointer-events-none fixed inset-x-3 bottom-4 z-[60] flex flex-col items-center gap-2"
+	class="pointer-events-none fixed inset-x-3 top-20 z-[60] flex flex-col items-center gap-2"
 >
 	{#each toaster.messages as message (message.id)}
 		<button

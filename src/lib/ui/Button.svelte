@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { twMerge } from 'tailwind-merge';
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
@@ -9,8 +10,9 @@
 		href?: string;
 		loading?: boolean;
 		block?: boolean;
+		class?: string;
 		children: Snippet;
-	} & Omit<HTMLButtonAttributes, 'size'> &
+	} & Omit<HTMLButtonAttributes, 'size' | 'class'> &
 		Pick<HTMLAnchorAttributes, 'target' | 'rel' | 'download'>;
 
 	let {
@@ -41,7 +43,8 @@
 		md: 'min-h-12 px-5 text-[0.9375rem] rounded-xl gap-2',
 		lg: 'min-h-14 px-7 text-base rounded-2xl gap-2.5'
 	};
-	const classes = $derived([
+	/** Callers can override any default, such as padding or display. */
+	const classes = $derived(twMerge([
 		'inline-flex items-center justify-center border font-semibold select-none',
 		'transition duration-200 ease-glide active:scale-[0.98]',
 		'disabled:pointer-events-none disabled:opacity-45',
@@ -49,7 +52,7 @@
 		sizes[size],
 		block && 'w-full',
 		className
-	]);
+	]));
 </script>
 
 {#if href}

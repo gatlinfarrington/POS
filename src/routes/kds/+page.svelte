@@ -39,11 +39,11 @@
 			{kds.active.length} {kds.active.length === 1 ? 'ticket' : 'tickets'} open
 		</p>
 		<div class="ml-auto flex items-center gap-2">
-			<Button disabled={kds.completed.length === 0} onclick={() => kds.recall()} class="px-4">
+			<Button disabled={kds.completed.length === 0} onclick={() => kds.recall()} class="px-4 whitespace-nowrap">
 				<Undo2 class="size-5" />Recall Last
 			</Button>
-			<Button onclick={() => (showCompleted = true)} class="px-4">
-				<History class="size-5" />Completed
+			<Button onclick={() => (showCompleted = true)} aria-label="Completed tickets" class="px-4">
+				<History class="size-5" /><span class="hidden sm:inline">Completed</span>
 			</Button>
 			<Button variant="ghost" href="/pos" class="hidden px-3 md:inline-flex">
 				<MonitorSmartphone class="size-5" />Register
