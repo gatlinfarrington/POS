@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/newsreader';
+
+@theme {
+	/* Canvas and surfaces */
+	--color-bg: #f7f7f5;
+	--color-surface: #ffffff;
+	--color-paper: #fcfbf7;
+	--color-field: #f5f2eb;
+
+	/* Lines */
+	--color-border: #e5e5e0;
+	--color-border-subtle: #f0f0ec;
+	--color-line: #d6d3ce;
+
+	/* Text */
+	--color-ink: #231f20;
+	--color-ink-hover: #333330;
+	--color-muted: #5c5c57;
+	--color-on-brand: #ffffff;
+
+	/* Brand accent. Swap these four to re-theme the product. */
+	--color-brand: #1b5e43;
+	--color-brand-hover: #144832;
+	--color-brand-soft: #edf7f2;
+	--color-brand-border: #c7e5d6;
+
+	/* Status */
+	--color-danger: #dc2626;
+	--color-danger-hover: #b91c1c;
+	--color-danger-soft: #fef2f2;
+	--color-danger-border: #fecaca;
+	--color-warning: #b45309;
+	--color-warning-soft: #fffbeb;
+	--color-warning-border: #fcd34d;
+
+	--font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-serif: 'Newsreader Variable', ui-serif, Georgia, serif;
+
+	--ease-glide: cubic-bezier(0.22, 0.8, 0.2, 1);
+	--shadow-soft: 0 1px 2px rgb(35 31 32 / 0.04), 0 8px 24px -12px rgb(35 31 32 / 0.12);
+	--shadow-lifted: 0 2px 4px rgb(35 31 32 / 0.04), 0 24px 60px -24px rgb(35 31 32 / 0.28);
+
+	--animate-pop-in: pop-in 220ms var(--ease-glide);
+	--animate-fade-in: fade-in 160ms var(--ease-glide);
+
+	@keyframes pop-in {
+		from {
+			opacity: 0;
+			transform: translateY(8px) scale(0.985);
+		}
+	}
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
+	}
+}
+
+@layer base {
+	html {
+		background: var(--color-bg);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+		-webkit-tap-highlight-color: transparent;
+		scroll-behavior: smooth;
+	}
+	button,
+	a,
+	select,
+	[role='tab'] {
+		touch-action: manipulation;
+	}
+	button:not(:disabled),
+	select:not(:disabled) {
+		cursor: pointer;
+	}
+	:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+}
+
+@utility editorial {
+	font-family: var(--font-serif);
+	font-weight: 480;
+	letter-spacing: -0.045em;
+	line-height: 1.06;
+	text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Printing: only the hidden print sheet reaches the paper. See features/print. */
+.print-sheet {
+	display: none;
+}
+@page {
+	size: 80mm auto;
+	margin: 4mm;
+}
+@media print {
+	html,
+	body {
+		background: white;
+	}
+	html[data-printing] body > :not(.print-sheet) {
+		display: none !important;
+	}
+	html[data-printing] .print-sheet {
+		display: block;
+	}
+}
